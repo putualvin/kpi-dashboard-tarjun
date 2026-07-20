@@ -55,6 +55,24 @@ export const MONTH_LABELS = [
   'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des',
 ] as const
 
+export const MONTH_FULL = [
+  'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+  'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember',
+] as const
+
+/**
+ * Parse & clamp index bulan (0..11) dari search param URL. Nilai tidak valid →
+ * `fallback`.
+ */
+export function parseMonthIndex(
+  v: string | string[] | undefined,
+  fallback = 0,
+): number {
+  const raw = Array.isArray(v) ? v[0] : v
+  const n = raw == null ? NaN : Number.parseInt(raw, 10)
+  return Number.isInteger(n) && n >= 0 && n <= 11 ? n : fallback
+}
+
 /**
  * Achievement satu titik data.
  *   arah "higher": Ach = actual / target  (produksi — makin besar makin baik)
@@ -142,6 +160,14 @@ export function unitScore(
     bobot: c.bobot,
   }))
   return rollup(items)
+}
+
+/** Deret skor rollup satu kategori untuk 12 bulan (grafik tren kategori). */
+export function categoryScoreSeries(
+  kpis: KPI[],
+  kategori: Kategori,
+): (number | null)[] {
+  return Array.from({ length: 12 }, (_, m) => categoryScore(kpis, kategori, m))
 }
 
 /**

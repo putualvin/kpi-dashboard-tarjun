@@ -21,7 +21,7 @@ export default function KpiTile({
 
   return (
     <Link
-      href={`/kpi/${encodeURIComponent(kpi.id)}`}
+      href={`/kpi/${encodeURIComponent(kpi.id)}?m=${monthIndex}`}
       className="group relative flex min-w-[168px] flex-1 items-center gap-3 overflow-hidden rounded-lg bg-white px-3 py-2.5 shadow-sm ring-1 ring-slate-200 transition hover:shadow-md hover:ring-slate-300"
     >
       <span className={`absolute inset-y-0 left-0 w-1 ${s.accent}`} />
