@@ -1,13 +1,11 @@
 /**
  * Token warna terpusat. Ubah nilai di sini (atau CSS variable padanannya di
- * app/globals.css) untuk mengganti ke palet brand Sinar Mas nanti — komponen
- * tidak perlu disentuh.
- *
- * CATATAN: warna brand di bawah adalah PLACEHOLDER. Ganti `--brand` di
- * globals.css dengan warna korporat resmi saat sudah tersedia.
+ * app/globals.css) untuk menyesuaikan palet brand — komponen tidak perlu
+ * disentuh.
  */
 export const theme = {
-  brand: '#0F766E', // teal placeholder — ganti ke warna Sinar Mas
+  brand: '#D32F2F', // Merah Sinar Mas
+  brandDark: '#B71C1C',
   status: {
     onTarget: '#059669', // emerald-600
     waspada: '#D97706', // amber-600

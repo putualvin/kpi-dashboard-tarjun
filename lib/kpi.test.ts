@@ -5,8 +5,10 @@ import {
   rollup,
   statusOf,
   categoryScore,
+  categoryScoreSeries,
   unitScore,
   statusCounts,
+  parseMonthIndex,
   type KPI,
 } from './kpi'
 import { KPIS, CATEGORIES, getKpiById } from '@/data/kpi'
@@ -137,6 +139,35 @@ describe('rollup terhadap seed (integrasi)', () => {
     expect(total).toBe(KPIS.length)
     // GA Cost & Capex Realization tak punya data → minimal 2 N/A.
     expect(counts.na).toBeGreaterThanOrEqual(2)
+  })
+})
+
+describe('parseMonthIndex()', () => {
+  it('menerima "0".."11"', () => {
+    expect(parseMonthIndex('0')).toBe(0)
+    expect(parseMonthIndex('11')).toBe(11)
+    expect(parseMonthIndex('5')).toBe(5)
+  })
+
+  it('mengambil elemen pertama bila array', () => {
+    expect(parseMonthIndex(['3', '7'])).toBe(3)
+  })
+
+  it('fallback untuk nilai tidak valid / di luar rentang', () => {
+    expect(parseMonthIndex(undefined)).toBe(0)
+    expect(parseMonthIndex('12')).toBe(0)
+    expect(parseMonthIndex('-1')).toBe(0)
+    expect(parseMonthIndex('abc')).toBe(0)
+    expect(parseMonthIndex('2', 5)).toBe(2)
+    expect(parseMonthIndex('99', 5)).toBe(5)
+  })
+})
+
+describe('categoryScoreSeries()', () => {
+  it('menghasilkan 12 titik dan Januari cocok dengan categoryScore', () => {
+    const series = categoryScoreSeries(KPIS, 'Logistic')
+    expect(series).toHaveLength(12)
+    expect(series[0]).toBeCloseTo(categoryScore(KPIS, 'Logistic', 0)!, 5)
   })
 })
 
