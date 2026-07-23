@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, ChevronRight } from 'lucide-react'
 import TrendChart from '@/components/TrendChart'
 import StatusBadge from '@/components/StatusBadge'
 import {
@@ -104,6 +104,57 @@ export default function KpiDetailPage({
         ))}
       </div>
 
+      {/* Sub-KPI / level pabrik (jika ada) — kartu drilldown, di atas grafik */}
+      {kids.length > 0 && (
+        <section className="mt-6">
+          <h2 className="mb-3 text-sm font-semibold text-slate-800">
+            Rincian ({kids.length})
+          </h2>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {kids.map((c) => {
+              const cAch = achievementAt(c, monthIndex)
+              const cs = STATUS_STYLE[statusOf(cAch)]
+              const CIcon = iconForKpi(c.nama)
+              const nGrand = childrenOf(KPIS, c.id).length
+              return (
+                <Link
+                  key={c.id}
+                  href={`/kpi/${encodeURIComponent(c.id)}?m=${monthIndex}`}
+                  className="group relative flex flex-col gap-3 overflow-hidden rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-200 transition hover:shadow-md hover:ring-slate-300"
+                >
+                  <span className={`absolute inset-y-0 left-0 w-1 ${cs.accent}`} />
+                  <div className="flex items-start justify-between">
+                    <span
+                      className={`flex h-9 w-9 items-center justify-center rounded-md ${cs.bg} ${cs.text}`}
+                    >
+                      <CIcon className="h-5 w-5" strokeWidth={2} />
+                    </span>
+                    <ChevronRight className="h-4 w-4 text-slate-300 transition group-hover:text-slate-500" />
+                  </div>
+                  <div>
+                    <p className="truncate text-sm font-medium text-slate-700">
+                      {c.nama}
+                    </p>
+                    <p className={`tabular text-2xl font-bold ${cs.text}`}>
+                      {fmtPct(cAch)}
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-2 text-xs text-slate-400">
+                    <span className="tabular truncate">
+                      {fmtNum(c.monthly[monthIndex].actual)} /{' '}
+                      {fmtNum(c.monthly[monthIndex].target)}
+                    </span>
+                    {nGrand > 0 && (
+                      <span className="flex-none">{nGrand} rincian</span>
+                    )}
+                  </div>
+                </Link>
+              )
+            })}
+          </div>
+        </section>
+      )}
+
       {/* Grafik tren */}
       <div className="mt-6 rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
         <div className="mb-2 flex items-baseline justify-between">
@@ -116,42 +167,6 @@ export default function KpiDetailPage({
         </div>
         <TrendChart data={trend} />
       </div>
-
-      {/* Sub-KPI / level pabrik (jika ada) */}
-      {kids.length > 0 && (
-        <div className="mt-6 rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-          <h2 className="mb-3 text-sm font-semibold text-slate-800">
-            Rincian ({kids.length})
-          </h2>
-          <div className="divide-y divide-slate-100">
-            {kids.map((c) => {
-              const cAch = achievementAt(c, monthIndex)
-              const cStatus = statusOf(cAch)
-              const cs = STATUS_STYLE[cStatus]
-              return (
-                <Link
-                  key={c.id}
-                  href={`/kpi/${encodeURIComponent(c.id)}?m=${monthIndex}`}
-                  className="flex items-center justify-between gap-3 py-2.5 transition hover:bg-slate-50"
-                >
-                  <span className="flex items-center gap-2">
-                    <span className={`h-2 w-2 rounded-full ${cs.dot}`} />
-                    <span className="text-sm text-slate-700">{c.nama}</span>
-                  </span>
-                  <span className="tabular flex items-center gap-4 text-sm">
-                    <span className="text-slate-400">
-                      {fmtNum(c.monthly[monthIndex].actual)} / {fmtNum(c.monthly[monthIndex].target)}
-                    </span>
-                    <span className={`w-16 text-right font-semibold ${cs.text}`}>
-                      {fmtPct(cAch)}
-                    </span>
-                  </span>
-                </Link>
-              )
-            })}
-          </div>
-        </div>
-      )}
     </main>
   )
 }
