@@ -104,20 +104,7 @@ export default function KpiDetailPage({
         ))}
       </div>
 
-      {/* Grafik tren */}
-      <div className="mt-6 rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-        <div className="mb-2 flex items-baseline justify-between">
-          <h2 className="text-sm font-semibold text-slate-800">
-            Tren Achievement 12 Bulan
-          </h2>
-          <span className="text-xs text-slate-400">
-            {MONTH_FULL[CURRENT_MONTH_INDEX]} asli · sisanya dummy
-          </span>
-        </div>
-        <TrendChart data={trend} />
-      </div>
-
-      {/* Sub-KPI / level pabrik (jika ada) — kartu drilldown */}
+      {/* Sub-KPI / level pabrik (jika ada) — kartu drilldown, di atas grafik */}
       {kids.length > 0 && (
         <section className="mt-6">
           <h2 className="mb-3 text-sm font-semibold text-slate-800">
@@ -167,6 +154,19 @@ export default function KpiDetailPage({
           </div>
         </section>
       )}
+
+      {/* Grafik tren */}
+      <div className="mt-6 rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+        <div className="mb-2 flex items-baseline justify-between">
+          <h2 className="text-sm font-semibold text-slate-800">
+            Tren Achievement 12 Bulan
+          </h2>
+          <span className="text-xs text-slate-400">
+            {MONTH_FULL[CURRENT_MONTH_INDEX]} asli · sisanya dummy
+          </span>
+        </div>
+        <TrendChart data={trend} />
+      </div>
     </main>
   )
 }
